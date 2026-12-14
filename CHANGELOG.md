@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.1](https://github.com/lrampazzo/airplast-ha/compare/v0.2.0...v0.2.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* use translation_key for entity names and set enum sensor options ([5e27343](https://github.com/lrampazzo/airplast-ha/commit/5e273431264e66d95ec41216b60630cd198db15f))
+
+
+### Documentation
+
+* update README with entities, device types, and operating modes ([4aa3f70](https://github.com/lrampazzo/airplast-ha/commit/4aa3f703bb4df40d665d3511d53458ee95307810))
+
 ## [0.2.0](https://github.com/lrampazzo/airplast-ha/compare/0.1.2...v0.2.0) (2026-12-14)
 
 
