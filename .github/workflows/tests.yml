@@ -18,7 +18,7 @@ jobs:
           cache: pip
 
       - name: Install dependencies
-        run: pip install -e ".[dev,ha]"
+        run: pip install -e ".[dev,ha]" --config-settings editable_mode=compat
 
       - name: Run pytest
         run: pytest -m "not live"
