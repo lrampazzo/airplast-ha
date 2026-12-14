@@ -351,6 +351,7 @@ class StatusPacket(_AirplastModel):
     signalStrenght: Optional[int] = None
     isScheduled: Optional[ScheduleState] = None
     isTurboAvailable: Optional[bool] = None
+    buzzerEnabled: Optional[bool] = None
 
 class TimeSlot(_AirplastModel):
     id: Optional[int] = None

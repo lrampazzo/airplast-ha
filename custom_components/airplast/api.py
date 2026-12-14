@@ -197,3 +197,13 @@ class AirplastHAClient:
         if resp.status_code in (401, 403):
             raise ConfigEntryAuthFailed("Unauthorized when sending reset-filter command")
         return resp.ok
+
+    async def async_set_device_buzzer(
+        self, device_serial_number: str, enabled: bool
+    ) -> bool:
+        """Enable or disable the device buzzer. Returns True on success."""
+        await self.async_ensure_token()
+        resp = await self._client.set_device_buzzer(device_serial_number, enabled)
+        if resp.status_code in (401, 403):
+            raise ConfigEntryAuthFailed("Unauthorized when sending set-buzzer command")
+        return resp.ok

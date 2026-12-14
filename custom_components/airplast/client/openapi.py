@@ -397,6 +397,17 @@ class AirplastApiClient:
     async def reset_device(self, request: ResetDeviceRequest) -> AirplastResponse:
         return await self.request("POST", "/Device/reset-device", body=request, auth=True, json_body=True)
 
+    async def set_device_buzzer(
+        self, device_serial_number: str, enabled: bool
+    ) -> AirplastResponse:
+        return await self.request(
+            "POST",
+            "/Device/set-buzzer",
+            body={"deviceSerialNumber": device_serial_number, "enabled": enabled},
+            auth=True,
+            json_body=True,
+        )
+
     async def send_device_config(self, device_sn: str) -> AirplastResponse:
         return await self.request(
             "GET", "/Device/send-device-config",
