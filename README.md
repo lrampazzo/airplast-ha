@@ -1,6 +1,9 @@
 # Airplast for Home Assistant
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
+[![HACS Action](https://github.com/lrampazzo/airplast-ha/actions/workflows/hacs.yml/badge.svg)](https://github.com/lrampazzo/airplast-ha/actions/workflows/hacs.yml)
+[![Hassfest](https://github.com/lrampazzo/airplast-ha/actions/workflows/hassfest.yml/badge.svg)](https://github.com/lrampazzo/airplast-ha/actions/workflows/hassfest.yml)
+[![Tests](https://github.com/lrampazzo/airplast-ha/actions/workflows/tests.yml/badge.svg)](https://github.com/lrampazzo/airplast-ha/actions/workflows/tests.yml)
 
 Control and monitor your **Airplast ventilation units** from [Home Assistant](https://www.home-assistant.io/).
 The integration communicates with the Airplast AirApp cloud backend.
