@@ -20,12 +20,21 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from .client import (
     AirplastRequestError,
     ChangeModeRequest,
+    DeviceType,
     FanSpeed,
     HumidityLevel,
     LightSensorLevelEnum,
     OperatingMode,
 )
-from .const import DATA_CLIENT, DATA_COORDINATOR, DOMAIN, FAN_SPEED_ORDERED, OPERATING_MODE_LABELS
+from .const import (
+    DATA_CLIENT,
+    DATA_COORDINATOR,
+    DOMAIN,
+    FAN_SPEED_ORDERED,
+    FAN_SPEED_WITH_TURBO,
+    GEMINI_OPERATING_MODES,
+    OPERATING_MODE_LABELS,
+)
 from .api import AirplastHAClient
 from .coordinator import AirplastCoordinator
 from .entity import AirplastEntity
@@ -36,6 +45,15 @@ _LOGGER = logging.getLogger(__name__)
 # Capability maps (from app source: ZoneView capability matrix)
 # Modes where each control is active:
 # ------------------------------------------------------------------
+
+# Modes where fanSpeed slider is enabled
+_FAN_SPEED_MODES = {
+    OperatingMode.MANUAL_HEAT_RECOVERY,
+    OperatingMode.EXPULSION,
+    OperatingMode.INTAKE,
+    OperatingMode.MASTER_SLAVE_FLOW,
+    OperatingMode.SLAVE_MASTER_FLOW,
+}
 
 # Modes where humidityLevel slider is enabled
 _HUMIDITY_MODES = {
@@ -68,14 +86,24 @@ FAN_SPEED_OPTIONS = [
     for speed in FAN_SPEED_ORDERED
 ]
 
+FAN_SPEED_OPTIONS_WITH_TURBO = [
+    speed.value if hasattr(speed, "value") else str(speed)
+    for speed in FAN_SPEED_WITH_TURBO
+]
+
 FAN_SPEED_TO_ENUM = {
     speed.value if hasattr(speed, "value") else str(speed): speed
-    for speed in FAN_SPEED_ORDERED
+    for speed in FAN_SPEED_WITH_TURBO
 }
 
 OPERATING_MODE_OPTIONS = [
     mode.value if hasattr(mode, "value") else str(mode)
     for mode in OPERATING_MODE_LABELS
+]
+
+GEMINI_OPERATING_MODE_OPTIONS = [
+    mode.value if hasattr(mode, "value") else str(mode)
+    for mode in GEMINI_OPERATING_MODES
 ]
 
 OPERATING_MODE_TO_ENUM = {
@@ -168,6 +196,7 @@ class AirplastHumiditySelect(_AirplastSelectBase):
     """Select entity for humidity level (Dry / Normal / Moist)."""
 
     _attr_name = "Humidity Level"
+    _attr_translation_key = "humidity_level"
     _attr_options = HUMIDITY_OPTIONS
     _attr_icon = "mdi:water-percent"
 
@@ -213,7 +242,8 @@ class AirplastLightSensorSelect(_AirplastSelectBase):
     Only created for devices that report a non-NotAvailable lightSensorLevel.
     """
 
-    _attr_name = "Light Sensor Level"
+    _attr_name = "Twilight Sensor"
+    _attr_translation_key = "twilight_sensor"
     _attr_options = LIGHT_OPTIONS
     _attr_icon = "mdi:brightness-6"
 
@@ -261,7 +291,7 @@ class AirplastFanSpeedSelect(_AirplastSelectBase):
     """Select entity for explicit fan speed control."""
 
     _attr_name = "Fan Speed"
-    _attr_options = FAN_SPEED_OPTIONS
+    _attr_translation_key = "fan_speed"
     _attr_icon = "mdi:fan-speed-3"
 
     def __init__(
@@ -273,6 +303,22 @@ class AirplastFanSpeedSelect(_AirplastSelectBase):
         super().__init__(coordinator, client, serial_number, "select_fan_speed")
 
     @property
+    def options(self) -> list[str]:
+        status = self._status
+        if status is not None and status.isTurboAvailable:
+            return FAN_SPEED_OPTIONS_WITH_TURBO
+        return FAN_SPEED_OPTIONS
+
+    @property
+    def available(self) -> bool:
+        if not super().available:
+            return False
+        status = self._status
+        if status is None or status.operatingMode is None:
+            return False
+        return status.operatingMode in _FAN_SPEED_MODES
+
+    @property
     def current_option(self) -> str | None:
         status = self._status
         if status is None or status.fanSpeed is None:
@@ -281,7 +327,7 @@ class AirplastFanSpeedSelect(_AirplastSelectBase):
 
     async def async_select_option(self, option: str) -> None:
         speed = FAN_SPEED_TO_ENUM.get(option)
-        if speed is None:
+        if speed is None or option not in self.options:
             raise HomeAssistantError(f"Unknown fan speed: {option}")
         await self._send_change(fanSpeed=speed)
 
@@ -295,7 +341,7 @@ class AirplastOperatingModeSelect(_AirplastSelectBase):
     """Select entity for explicit operating mode control."""
 
     _attr_name = "Operating Mode"
-    _attr_options = OPERATING_MODE_OPTIONS
+    _attr_translation_key = "operating_mode"
     _attr_icon = "mdi:tune-variant"
 
     def __init__(
@@ -307,6 +353,19 @@ class AirplastOperatingModeSelect(_AirplastSelectBase):
         super().__init__(coordinator, client, serial_number, "select_operating_mode")
 
     @property
+    def options(self) -> list[str]:
+        meta = self._meta
+        status = self._status
+        device_type = (
+            meta.deviceType
+            if (meta and meta.deviceType)
+            else (status.deviceType if status else None)
+        )
+        if device_type == DeviceType.GEMINI:
+            return GEMINI_OPERATING_MODE_OPTIONS
+        return OPERATING_MODE_OPTIONS
+
+    @property
     def current_option(self) -> str | None:
         status = self._status
         if status is None or status.operatingMode is None:
@@ -315,6 +374,6 @@ class AirplastOperatingModeSelect(_AirplastSelectBase):
 
     async def async_select_option(self, option: str) -> None:
         mode = OPERATING_MODE_TO_ENUM.get(option)
-        if mode is None:
+        if mode is None or option not in self.options:
             raise HomeAssistantError(f"Unknown operating mode: {option}")
         await self._send_change(operatingMode=mode)
