@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.2](https://github.com/lrampazzo/airplast-ha/compare/v0.2.1...v0.2.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* use lowercase snake_case translation keys for enum states and selects ([546e8df](https://github.com/lrampazzo/airplast-ha/commit/546e8dfc9f901cfa7f65295b8de8c5c55eff9419))
+
+
+### Documentation
+
+* add workflow status badges to README ([9b54034](https://github.com/lrampazzo/airplast-ha/commit/9b54034365933d498de3b1d035efbe14f8995d96))
+* clarify sensor and control descriptions in README ([f2bb2cd](https://github.com/lrampazzo/airplast-ha/commit/f2bb2cda0809efbad331bc48316ff010e60b6d0a))
+
 ## [0.2.1](https://github.com/lrampazzo/airplast-ha/compare/v0.2.0...v0.2.1) (2026-12-14)
 
 
