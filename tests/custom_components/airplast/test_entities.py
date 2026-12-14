@@ -110,31 +110,31 @@ async def test_sensor_humidity() -> None:
 async def test_sensor_air_quality() -> None:
     coord = _coordinator_with_status(_make_full_status(airQuality=AirQuality.VERY_GOOD))
     sensor = _get_sensor(coord, "air_quality")
-    assert sensor.native_value == "VeryGood"
+    assert sensor.native_value == "very_good"
 
 
 async def test_sensor_operating_mode() -> None:
     coord = _coordinator_with_status(_make_full_status(operatingMode=OperatingMode.NIGHT))
     sensor = _get_sensor(coord, "operating_mode")
-    assert sensor.native_value == "Night"
+    assert sensor.native_value == "night"
 
 
 async def test_sensor_fan_speed() -> None:
     coord = _coordinator_with_status(_make_full_status(fanSpeed=FanSpeed.LOW))
     sensor = _get_sensor(coord, "fan_speed")
-    assert sensor.native_value == "Low"
+    assert sensor.native_value == "low"
 
 
 async def test_sensor_humidity_level() -> None:
     coord = _coordinator_with_status(_make_full_status(humidityLevel=HumidityLevel.DRY))
     sensor = _get_sensor(coord, "humidity_level")
-    assert sensor.native_value == "Dry"
+    assert sensor.native_value == "dry"
 
 
 async def test_sensor_filter_status() -> None:
     coord = _coordinator_with_status(_make_full_status(filtersStatus=FilterStatus.BAD))
     sensor = _get_sensor(coord, "filter_status")
-    assert sensor.native_value == "Bad"
+    assert sensor.native_value == "bad"
 
 
 async def test_sensor_signal_strength() -> None:
@@ -146,7 +146,7 @@ async def test_sensor_signal_strength() -> None:
 async def test_sensor_schedule_state() -> None:
     coord = _coordinator_with_status(_make_full_status(isScheduled=ScheduleState.ON))
     sensor = _get_sensor(coord, "schedule_state")
-    assert sensor.native_value == "On"
+    assert sensor.native_value == "on"
 
 
 # ---------------------------------------------------------------------------
@@ -270,7 +270,7 @@ async def test_fan_speed_select_sends_change_mode_request() -> None:
     select = AirplastFanSpeedSelect(coord, client, MOCK_SERIAL)
     select.coordinator.async_request_refresh = AsyncMock()
 
-    await select.async_select_option("Low")
+    await select.async_select_option("low")
 
     req = client.async_change_working_mode.call_args[0][0]
     assert req.fanSpeed == FanSpeed.LOW
@@ -291,7 +291,7 @@ async def test_operating_mode_select_sends_change_mode_request() -> None:
     select = AirplastOperatingModeSelect(coord, client, MOCK_SERIAL)
     select.coordinator.async_request_refresh = AsyncMock()
 
-    await select.async_select_option("Night")
+    await select.async_select_option("night")
 
     req = client.async_change_working_mode.call_args[0][0]
     assert req.operatingMode == OperatingMode.NIGHT
@@ -341,8 +341,8 @@ async def test_fan_speed_select_includes_turbo_when_available() -> None:
     select = AirplastFanSpeedSelect(coord, client, MOCK_SERIAL)
     select.coordinator.async_request_refresh = AsyncMock()
 
-    assert "Turbo" in select.options
-    await select.async_select_option("Turbo")
+    assert "turbo" in select.options
+    await select.async_select_option("turbo")
 
     req = client.async_change_working_mode.call_args[0][0]
     assert req.fanSpeed == FanSpeed.TURBO
@@ -355,7 +355,7 @@ async def test_fan_speed_select_excludes_turbo_when_unavailable() -> None:
     client = build_mock_ha_client()
     select = AirplastFanSpeedSelect(coord, client, MOCK_SERIAL)
 
-    assert "Turbo" not in select.options
+    assert "turbo" not in select.options
 
 
 async def test_fan_speed_select_availability_by_operating_mode() -> None:
@@ -379,11 +379,11 @@ async def test_operating_mode_select_restricts_gemini_modes() -> None:
     gemini_opts = AirplastOperatingModeSelect(coord_gemini, client, MOCK_SERIAL).options
     ghost_opts = AirplastOperatingModeSelect(coord_ghost, client, MOCK_SERIAL).options
 
-    assert "AwayHome" not in gemini_opts
-    assert "MasterSlaveFlow" not in gemini_opts
-    assert "SlaveMasterFlow" not in gemini_opts
+    assert "away_home" not in gemini_opts
+    assert "master_slave_flow" not in gemini_opts
+    assert "slave_master_flow" not in gemini_opts
     assert len(gemini_opts) == 9
-    assert "AwayHome" in ghost_opts
+    assert "away_home" in ghost_opts
     assert len(ghost_opts) == 12
 
 

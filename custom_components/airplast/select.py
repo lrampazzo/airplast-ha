@@ -67,49 +67,31 @@ _LIGHT_MODES = {
     OperatingMode.AUTO,
 }
 
-HUMIDITY_OPTIONS = ["Dry", "Normal", "Moist"]
+HUMIDITY_OPTIONS = ["dry", "normal", "moist"]
 HUMIDITY_TO_ENUM = {
-    "Dry": HumidityLevel.DRY,
-    "Normal": HumidityLevel.NORMAL,
-    "Moist": HumidityLevel.MOIST,
+    "dry": HumidityLevel.DRY,
+    "normal": HumidityLevel.NORMAL,
+    "moist": HumidityLevel.MOIST,
 }
 
-LIGHT_OPTIONS = ["Off", "Low", "Medium"]
+LIGHT_OPTIONS = ["off", "low", "medium"]
 LIGHT_TO_ENUM = {
-    "Off": LightSensorLevelEnum.OFF,
-    "Low": LightSensorLevelEnum.LOW,
-    "Medium": LightSensorLevelEnum.MEDIUM,
+    "off": LightSensorLevelEnum.OFF,
+    "low": LightSensorLevelEnum.LOW,
+    "medium": LightSensorLevelEnum.MEDIUM,
 }
 
-FAN_SPEED_OPTIONS = [
-    speed.value if hasattr(speed, "value") else str(speed)
-    for speed in FAN_SPEED_ORDERED
-]
+FAN_SPEED_OPTIONS = [speed.name.lower() for speed in FAN_SPEED_ORDERED]
 
-FAN_SPEED_OPTIONS_WITH_TURBO = [
-    speed.value if hasattr(speed, "value") else str(speed)
-    for speed in FAN_SPEED_WITH_TURBO
-]
+FAN_SPEED_OPTIONS_WITH_TURBO = [speed.name.lower() for speed in FAN_SPEED_WITH_TURBO]
 
-FAN_SPEED_TO_ENUM = {
-    speed.value if hasattr(speed, "value") else str(speed): speed
-    for speed in FAN_SPEED_WITH_TURBO
-}
+FAN_SPEED_TO_ENUM = {speed.name.lower(): speed for speed in FAN_SPEED_WITH_TURBO}
 
-OPERATING_MODE_OPTIONS = [
-    mode.value if hasattr(mode, "value") else str(mode)
-    for mode in OPERATING_MODE_LABELS
-]
+OPERATING_MODE_OPTIONS = [mode.name.lower() for mode in OPERATING_MODE_LABELS]
 
-GEMINI_OPERATING_MODE_OPTIONS = [
-    mode.value if hasattr(mode, "value") else str(mode)
-    for mode in GEMINI_OPERATING_MODES
-]
+GEMINI_OPERATING_MODE_OPTIONS = [mode.name.lower() for mode in GEMINI_OPERATING_MODES]
 
-OPERATING_MODE_TO_ENUM = {
-    mode.value if hasattr(mode, "value") else str(mode): mode
-    for mode in OPERATING_MODE_LABELS
-}
+OPERATING_MODE_TO_ENUM = {mode.name.lower(): mode for mode in OPERATING_MODE_LABELS}
 
 
 async def async_setup_entry(
@@ -212,7 +194,7 @@ class AirplastHumiditySelect(_AirplastSelectBase):
         status = self._status
         if status is None or status.humidityLevel is None:
             return None
-        return status.humidityLevel.value
+        return status.humidityLevel.name.lower()
 
     @property
     def available(self) -> bool:
@@ -260,7 +242,7 @@ class AirplastLightSensorSelect(_AirplastSelectBase):
             return None
         if status.lightSensorLevel == LightSensorLevelEnum.NOT_AVAILABLE:
             return None
-        return status.lightSensorLevel.value
+        return status.lightSensorLevel.name.lower()
 
     @property
     def available(self) -> bool:
@@ -320,7 +302,7 @@ class AirplastFanSpeedSelect(_AirplastSelectBase):
         status = self._status
         if status is None or status.fanSpeed is None:
             return None
-        return status.fanSpeed.value
+        return status.fanSpeed.name.lower()
 
     async def async_select_option(self, option: str) -> None:
         speed = FAN_SPEED_TO_ENUM.get(option)
@@ -366,7 +348,7 @@ class AirplastOperatingModeSelect(_AirplastSelectBase):
         status = self._status
         if status is None or status.operatingMode is None:
             return None
-        return status.operatingMode.value
+        return status.operatingMode.name.lower()
 
     async def async_select_option(self, option: str) -> None:
         mode = OPERATING_MODE_TO_ENUM.get(option)

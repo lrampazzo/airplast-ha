@@ -50,54 +50,54 @@
       "air_quality": {
         "name": "Air quality",
         "state": {
-          "VeryGood": "Very good",
-          "Good": "Good",
-          "Medium": "Medium",
-          "Poor": "Poor",
-          "Bad": "Bad"
+          "very_good": "Very good",
+          "good": "Good",
+          "medium": "Medium",
+          "poor": "Poor",
+          "bad": "Bad"
         }
       },
       "operating_mode": {
         "name": "Operating mode",
         "state": {
-          "Smart": "Smart",
-          "Auto": "Auto",
-          "ManualHeatRecovery": "Manual heat recovery",
-          "Night": "Night",
-          "AwayHome": "Away home",
-          "Surveillance": "Surveillance",
-          "TimedExpulsion": "Timed extraction",
-          "Expulsion": "Extraction",
-          "Intake": "Intake",
-          "MasterSlaveFlow": "Master-slave flow",
-          "SlaveMasterFlow": "Slave-master flow",
-          "Off": "Off"
+          "smart": "Smart",
+          "auto": "Auto",
+          "manual_heat_recovery": "Manual heat recovery",
+          "night": "Night",
+          "away_home": "Away home",
+          "surveillance": "Surveillance",
+          "timed_expulsion": "Timed extraction",
+          "expulsion": "Extraction",
+          "intake": "Intake",
+          "master_slave_flow": "Master-slave flow",
+          "slave_master_flow": "Slave-master flow",
+          "off": "Off"
         }
       },
       "fan_speed": {
         "name": "Fan speed",
         "state": {
-          "Low": "Low",
-          "Medium": "Medium",
-          "High": "High",
-          "Night": "Night",
-          "Turbo": "Turbo"
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High",
+          "night": "Night",
+          "turbo": "Turbo"
         }
       },
       "humidity_level": {
         "name": "Humidity level",
         "state": {
-          "Dry": "Dry",
-          "Normal": "Normal",
-          "Moist": "Moist"
+          "dry": "Dry",
+          "normal": "Normal",
+          "moist": "Moist"
         }
       },
       "filter_status": {
         "name": "Filter status",
         "state": {
-          "Good": "Good",
-          "Medium": "Medium",
-          "Bad": "Bad"
+          "good": "Good",
+          "medium": "Medium",
+          "bad": "Bad"
         }
       },
       "signal_strength": {
@@ -106,9 +106,9 @@
       "schedule_state": {
         "name": "Schedule state",
         "state": {
-          "NotAvailable": "Not available",
-          "Off": "Off",
-          "On": "On"
+          "not_available": "Not available",
+          "off": "Off",
+          "on": "On"
         }
       }
     },
@@ -127,43 +127,43 @@
       "operating_mode": {
         "name": "Operating mode",
         "state": {
-          "Smart": "Smart",
-          "Auto": "Auto",
-          "ManualHeatRecovery": "Manual heat recovery",
-          "Night": "Night",
-          "AwayHome": "Away home",
-          "Surveillance": "Surveillance",
-          "TimedExpulsion": "Timed extraction",
-          "Expulsion": "Extraction",
-          "Intake": "Intake",
-          "MasterSlaveFlow": "Master-slave flow",
-          "SlaveMasterFlow": "Slave-master flow",
-          "Off": "Off"
+          "smart": "Smart",
+          "auto": "Auto",
+          "manual_heat_recovery": "Manual heat recovery",
+          "night": "Night",
+          "away_home": "Away home",
+          "surveillance": "Surveillance",
+          "timed_expulsion": "Timed extraction",
+          "expulsion": "Extraction",
+          "intake": "Intake",
+          "master_slave_flow": "Master-slave flow",
+          "slave_master_flow": "Slave-master flow",
+          "off": "Off"
         }
       },
       "fan_speed": {
         "name": "Fan speed",
         "state": {
-          "Low": "Low",
-          "Medium": "Medium",
-          "High": "High",
-          "Turbo": "Turbo"
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High",
+          "turbo": "Turbo"
         }
       },
       "humidity_level": {
         "name": "Humidity level",
         "state": {
-          "Dry": "Dry",
-          "Normal": "Normal",
-          "Moist": "Moist"
+          "dry": "Dry",
+          "normal": "Normal",
+          "moist": "Moist"
         }
       },
       "twilight_sensor": {
         "name": "Twilight sensor",
         "state": {
-          "Off": "Off",
-          "Low": "Low",
-          "Medium": "Medium"
+          "off": "Off",
+          "low": "Low",
+          "medium": "Medium"
         }
       }
     },
