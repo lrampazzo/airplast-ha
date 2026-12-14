@@ -89,49 +89,49 @@ Open the integration entry and click **Configure**:
 
 Each Airplast device appears as one Home Assistant device identified by its serial number.
 
-### Sensors
+### Sensors (read-only)
 
-| Entity | Device class | Unit / Values | Default |
+| Entity | Unit / Values | Default | What it means |
 |---|---|---|---|
-| Temperature | `temperature` | °C | Enabled |
-| Humidity | `humidity` | % | Enabled |
-| Air Quality | `enum` | `VeryGood`, `Good`, `Medium`, `Poor`, `Bad` | Enabled |
-| Operating Mode | `enum` | See [Operating Modes](#operating-modes) | Enabled |
-| Fan Speed | `enum` | `Low`, `Medium`, `High`, `Night`, `Turbo` | Enabled |
-| Humidity Level | `enum` | `Dry`, `Normal`, `Moist` | Enabled |
-| Filter Status | `enum` | `Good`, `Medium`, `Bad` | Enabled |
-| Signal Strength | `signal_strength` | dBm | Disabled |
-| Schedule State | `enum` | `NotAvailable`, `Off`, `On` | Disabled |
+| Temperature | °C | Enabled | Measured room temperature from the unit sensor. |
+| Humidity | % | Enabled | Measured relative humidity in the room. |
+| Air Quality | `VeryGood`, `Good`, `Medium`, `Poor`, `Bad` | Enabled | Indoor air quality level reported by the VOC/air sensor. |
+| Operating Mode | See [Operating Modes](#operating-modes) | Enabled | Currently active operating mode reported by the unit. |
+| Fan Speed | `Low`, `Medium`, `High`, `Night`, `Turbo` | Enabled | Current fan speed (`Night` is used automatically in Night mode or when Night Alarm triggers). |
+| Humidity Level | `Dry`, `Normal`, `Moist` | Enabled | Active humidity target threshold (low / medium / high), not the measured `%`. |
+| Filter Status | `Good`, `Medium`, `Bad` | Enabled | Filter wear state. When `Bad`, clean or replace the filter and press **Reset Filter**. |
+| Signal Strength | dBm | Disabled | Wi-Fi / radio signal strength of the unit. |
+| Schedule State | `NotAvailable`, `Off`, `On` | Disabled | Whether the weekly schedule is unsupported, off (manual), or active. |
 
-### Binary Sensors
+### Binary Sensors (read-only)
 
-| Entity | Device class | Description |
+| Entity | Device class | What it means |
 |---|---|---|
-| Humidity Alarm | `moisture` | On when humidity exceeds the active threshold |
-| Night Alarm | - | On when the twilight sensor detects darkness |
-| Turbo Available | - | On when the device supports `Turbo` fan speed |
+| Humidity Alarm | `moisture` | **On** when room humidity exceeds the active **Humidity Level** threshold; triggers higher ventilation in `Auto` and `Surveillance`. |
+| Night Alarm | - | **On** when the twilight sensor detects darkness (based on **Twilight Sensor** sensitivity). In `Smart` and `Auto`, the unit drops to quiet night speed. |
+| Turbo Available | - | **On** when the unit supports the `Turbo` fan speed level. |
 
-### Selects
+### Selects (controls)
 
-| Entity | Options | Availability |
+| Entity | Options | When available | What it controls |
+|---|---|---|---|
+| Operating Mode | 12 modes (9 on Gemini) | Always (when online) | Switches the unit operating mode. |
+| Fan Speed | `Low`, `Medium`, `High` (+ `Turbo` if available) | Only in modes with manual fan speed (`Manual Heat Recovery`, `Extraction`, `Intake`, `Master-Slave Flow`, `Slave-Master Flow`) | Sets the fixed fan speed. Disabled in automatic modes where the unit controls speed itself. |
+| Humidity Level | `Dry`, `Normal`, `Moist` | Only in `Auto` and `Surveillance` | Sets the target humidity threshold that triggers **Humidity Alarm** and boosts ventilation (`Dry` = lower threshold, `Moist` = higher threshold). |
+| Twilight Sensor | `Off`, `Low`, `Medium` | Only in `Smart` and `Auto` (if hardware sensor is present) | Sets the light sensor sensitivity for automatic night slowdown (**Night Alarm**). `Off` disables automatic night detection. |
+
+### Switches (controls)
+
+| Entity | When available | What it controls |
 |---|---|---|
-| Operating Mode | 12 modes (9 on Gemini) | Always when device is online |
-| Fan Speed | `Low`, `Medium`, `High` (+ `Turbo` if available) | Only in modes with manual fan speed |
-| Humidity Level | `Dry`, `Normal`, `Moist` | Only in `Auto` and `Surveillance` |
-| Twilight Sensor | `Off`, `Low`, `Medium` | Only in `Smart` and `Auto` when twilight sensor is present |
+| Buzzer | When `buzzerEnabled` is reported | Turns the unit's acoustic beep on or off. |
+| Schedule Mode | When `Schedule State` is `On` or `Off` | Switches between **Manual** mode (off) and **Weekly Scheduled** mode (on), using the timeslots saved on the Airplast backend. |
 
-### Switches
+### Buttons (actions)
 
-| Entity | Availability | Description |
-|---|---|---|
-| Buzzer | When `buzzerEnabled` is reported | Enables or disables the acoustic buzzer |
-| Schedule Mode | When `isScheduled` is `On` or `Off` | Switches between Manual and Weekly Scheduled mode |
-
-### Buttons
-
-| Entity | Description |
+| Entity | What it does |
 |---|---|
-| Reset Filter | Sends the filter reset command to the device |
+| Reset Filter | Resets the unit's filter timer/status after cleaning or replacing the filter. |
 
 ---
 
