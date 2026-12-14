@@ -1,0 +1,184 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connetti ad Airplast",
+        "description": "Inserisci le credenziali del tuo account Airplast.",
+        "data": {
+          "username": "Nome utente (email)",
+          "password": "Password",
+          "base_url": "URL backend (opzionale)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Riautentica Airplast",
+        "description": "La sessione Airplast è scaduta. Inserisci la password per riconnetterti.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Nome utente o password non validi.",
+      "cannot_connect": "Impossibile connettersi al backend Airplast.",
+      "unknown": "Si è verificato un errore imprevisto."
+    },
+    "abort": {
+      "already_configured": "Questo account Airplast è già configurato.",
+      "reauth_successful": "Riautenticazione riuscita."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opzioni Airplast",
+        "data": {
+          "polling_interval": "Intervallo di aggiornamento (secondi, minimo 30)",
+          "verify_ssl": "Verifica certificato TLS (disattiva solo in sviluppo)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": {
+        "name": "Temperatura"
+      },
+      "humidity": {
+        "name": "Umidità"
+      },
+      "air_quality": {
+        "name": "Qualità aria",
+        "state": {
+          "VeryGood": "Molto buona",
+          "Good": "Buona",
+          "Medium": "Media",
+          "Poor": "Scarsa",
+          "Bad": "Pessima"
+        }
+      },
+      "operating_mode": {
+        "name": "Modalità operativa",
+        "state": {
+          "Smart": "Smart",
+          "Auto": "Auto",
+          "ManualHeatRecovery": "Recupero di calore manuale",
+          "Night": "Notte",
+          "AwayHome": "Fuori casa",
+          "Surveillance": "Sorveglianza",
+          "TimedExpulsion": "Espulsione temporizzata",
+          "Expulsion": "Espulsione",
+          "Intake": "Immissione",
+          "MasterSlaveFlow": "Flusso master-slave",
+          "SlaveMasterFlow": "Flusso slave-master",
+          "Off": "Spento"
+        }
+      },
+      "fan_speed": {
+        "name": "Velocità ventola",
+        "state": {
+          "Low": "Bassa",
+          "Medium": "Media",
+          "High": "Alta",
+          "Night": "Notte",
+          "Turbo": "Turbo"
+        }
+      },
+      "humidity_level": {
+        "name": "Livello umidità",
+        "state": {
+          "Dry": "Secco",
+          "Normal": "Normale",
+          "Moist": "Umido"
+        }
+      },
+      "filter_status": {
+        "name": "Stato filtro",
+        "state": {
+          "Good": "Buono",
+          "Medium": "Medio",
+          "Bad": "Da pulire"
+        }
+      },
+      "signal_strength": {
+        "name": "Intensità segnale"
+      },
+      "schedule_state": {
+        "name": "Stato programmazione",
+        "state": {
+          "NotAvailable": "Non disponibile",
+          "Off": "Spenta",
+          "On": "Attiva"
+        }
+      }
+    },
+    "binary_sensor": {
+      "humidity_alarm": {
+        "name": "Allarme umidità"
+      },
+      "night_alarm": {
+        "name": "Allarme notte"
+      },
+      "turbo_available": {
+        "name": "Turbo disponibile"
+      }
+    },
+    "select": {
+      "operating_mode": {
+        "name": "Modalità operativa",
+        "state": {
+          "Smart": "Smart",
+          "Auto": "Auto",
+          "ManualHeatRecovery": "Recupero di calore manuale",
+          "Night": "Notte",
+          "AwayHome": "Fuori casa",
+          "Surveillance": "Sorveglianza",
+          "TimedExpulsion": "Espulsione temporizzata",
+          "Expulsion": "Espulsione",
+          "Intake": "Immissione",
+          "MasterSlaveFlow": "Flusso master-slave",
+          "SlaveMasterFlow": "Flusso slave-master",
+          "Off": "Spento"
+        }
+      },
+      "fan_speed": {
+        "name": "Velocità ventola",
+        "state": {
+          "Low": "Bassa",
+          "Medium": "Media",
+          "High": "Alta",
+          "Turbo": "Turbo"
+        }
+      },
+      "humidity_level": {
+        "name": "Livello umidità",
+        "state": {
+          "Dry": "Secco",
+          "Normal": "Normale",
+          "Moist": "Umido"
+        }
+      },
+      "twilight_sensor": {
+        "name": "Crepuscolare",
+        "state": {
+          "Off": "Spento",
+          "Low": "Basso",
+          "Medium": "Medio"
+        }
+      }
+    },
+    "switch": {
+      "buzzer": {
+        "name": "Segnalatore acustico"
+      },
+      "schedule_mode": {
+        "name": "Modalità programmata"
+      }
+    },
+    "button": {
+      "reset_filter": {
+        "name": "Reset filtro"
+      }
+    }
+  }
+}

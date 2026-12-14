@@ -59,6 +59,7 @@ class AirplastResetFilterButton(AirplastEntity, ButtonEntity):
     """
 
     _attr_name = "Reset Filter"
+    _attr_translation_key = "reset_filter"
     _attr_icon = "mdi:air-filter"
 
     def __init__(

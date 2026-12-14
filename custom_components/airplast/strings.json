@@ -38,5 +38,147 @@
         }
       }
     }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": {
+        "name": "Temperature"
+      },
+      "humidity": {
+        "name": "Humidity"
+      },
+      "air_quality": {
+        "name": "Air quality",
+        "state": {
+          "VeryGood": "Very good",
+          "Good": "Good",
+          "Medium": "Medium",
+          "Poor": "Poor",
+          "Bad": "Bad"
+        }
+      },
+      "operating_mode": {
+        "name": "Operating mode",
+        "state": {
+          "Smart": "Smart",
+          "Auto": "Auto",
+          "ManualHeatRecovery": "Manual heat recovery",
+          "Night": "Night",
+          "AwayHome": "Away home",
+          "Surveillance": "Surveillance",
+          "TimedExpulsion": "Timed extraction",
+          "Expulsion": "Extraction",
+          "Intake": "Intake",
+          "MasterSlaveFlow": "Master-slave flow",
+          "SlaveMasterFlow": "Slave-master flow",
+          "Off": "Off"
+        }
+      },
+      "fan_speed": {
+        "name": "Fan speed",
+        "state": {
+          "Low": "Low",
+          "Medium": "Medium",
+          "High": "High",
+          "Night": "Night",
+          "Turbo": "Turbo"
+        }
+      },
+      "humidity_level": {
+        "name": "Humidity level",
+        "state": {
+          "Dry": "Dry",
+          "Normal": "Normal",
+          "Moist": "Moist"
+        }
+      },
+      "filter_status": {
+        "name": "Filter status",
+        "state": {
+          "Good": "Good",
+          "Medium": "Medium",
+          "Bad": "Bad"
+        }
+      },
+      "signal_strength": {
+        "name": "Signal strength"
+      },
+      "schedule_state": {
+        "name": "Schedule state",
+        "state": {
+          "NotAvailable": "Not available",
+          "Off": "Off",
+          "On": "On"
+        }
+      }
+    },
+    "binary_sensor": {
+      "humidity_alarm": {
+        "name": "Humidity alarm"
+      },
+      "night_alarm": {
+        "name": "Night alarm"
+      },
+      "turbo_available": {
+        "name": "Turbo available"
+      }
+    },
+    "select": {
+      "operating_mode": {
+        "name": "Operating mode",
+        "state": {
+          "Smart": "Smart",
+          "Auto": "Auto",
+          "ManualHeatRecovery": "Manual heat recovery",
+          "Night": "Night",
+          "AwayHome": "Away home",
+          "Surveillance": "Surveillance",
+          "TimedExpulsion": "Timed extraction",
+          "Expulsion": "Extraction",
+          "Intake": "Intake",
+          "MasterSlaveFlow": "Master-slave flow",
+          "SlaveMasterFlow": "Slave-master flow",
+          "Off": "Off"
+        }
+      },
+      "fan_speed": {
+        "name": "Fan speed",
+        "state": {
+          "Low": "Low",
+          "Medium": "Medium",
+          "High": "High",
+          "Turbo": "Turbo"
+        }
+      },
+      "humidity_level": {
+        "name": "Humidity level",
+        "state": {
+          "Dry": "Dry",
+          "Normal": "Normal",
+          "Moist": "Moist"
+        }
+      },
+      "twilight_sensor": {
+        "name": "Twilight sensor",
+        "state": {
+          "Off": "Off",
+          "Low": "Low",
+          "Medium": "Medium"
+        }
+      }
+    },
+    "switch": {
+      "buzzer": {
+        "name": "Buzzer"
+      },
+      "schedule_mode": {
+        "name": "Schedule mode"
+      }
+    },
+    "button": {
+      "reset_filter": {
+        "name": "Reset filter"
+      }
+    }
   }
 }

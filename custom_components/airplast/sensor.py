@@ -31,6 +31,7 @@ class AirplastSensorEntityDescription(SensorEntityDescription):
 SENSORS: tuple[AirplastSensorEntityDescription, ...] = (
     AirplastSensorEntityDescription(
         key="temperature",
+        translation_key="temperature",
         name="Temperature",
         device_class=SensorDeviceClass.TEMPERATURE,
         state_class=SensorStateClass.MEASUREMENT,
@@ -39,6 +40,7 @@ SENSORS: tuple[AirplastSensorEntityDescription, ...] = (
     ),
     AirplastSensorEntityDescription(
         key="humidity",
+        translation_key="humidity",
         name="Humidity",
         device_class=SensorDeviceClass.HUMIDITY,
         state_class=SensorStateClass.MEASUREMENT,
@@ -47,36 +49,47 @@ SENSORS: tuple[AirplastSensorEntityDescription, ...] = (
     ),
     AirplastSensorEntityDescription(
         key="air_quality",
+        translation_key="air_quality",
         name="Air Quality",
+        device_class=SensorDeviceClass.ENUM,
         icon="mdi:air-filter",
         value_fn=lambda s: s.airQuality.value if s.airQuality else None,
     ),
     AirplastSensorEntityDescription(
         key="operating_mode",
+        translation_key="operating_mode",
         name="Operating Mode",
+        device_class=SensorDeviceClass.ENUM,
         icon="mdi:fan",
         value_fn=lambda s: s.operatingMode.value if s.operatingMode else None,
     ),
     AirplastSensorEntityDescription(
         key="fan_speed",
+        translation_key="fan_speed",
         name="Fan Speed",
+        device_class=SensorDeviceClass.ENUM,
         icon="mdi:fan-chevron-up",
         value_fn=lambda s: s.fanSpeed.value if s.fanSpeed else None,
     ),
     AirplastSensorEntityDescription(
         key="humidity_level",
+        translation_key="humidity_level",
         name="Humidity Level",
+        device_class=SensorDeviceClass.ENUM,
         icon="mdi:water-percent",
         value_fn=lambda s: s.humidityLevel.value if s.humidityLevel else None,
     ),
     AirplastSensorEntityDescription(
         key="filter_status",
+        translation_key="filter_status",
         name="Filter Status",
+        device_class=SensorDeviceClass.ENUM,
         icon="mdi:air-filter",
         value_fn=lambda s: s.filtersStatus.value if s.filtersStatus else None,
     ),
     AirplastSensorEntityDescription(
         key="signal_strength",
+        translation_key="signal_strength",
         name="Signal Strength",
         device_class=SensorDeviceClass.SIGNAL_STRENGTH,
         state_class=SensorStateClass.MEASUREMENT,
@@ -86,7 +99,9 @@ SENSORS: tuple[AirplastSensorEntityDescription, ...] = (
     ),
     AirplastSensorEntityDescription(
         key="schedule_state",
+        translation_key="schedule_state",
         name="Schedule State",
+        device_class=SensorDeviceClass.ENUM,
         icon="mdi:calendar-clock",
         entity_registry_enabled_default=False,
         value_fn=lambda s: s.isScheduled.value if s.isScheduled else None,
