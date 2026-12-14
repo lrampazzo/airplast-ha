@@ -151,6 +151,7 @@ def build_mock_ha_client(
     )
     client.async_get_house_devices = AsyncMock(return_value=[])
     client.async_change_working_mode = AsyncMock(return_value=change_mode_ok)
+    client.async_set_device_buzzer = AsyncMock(return_value=True)
     return client
 
 

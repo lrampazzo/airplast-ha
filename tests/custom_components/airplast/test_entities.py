@@ -22,6 +22,7 @@ from custom_components.airplast.sensor import SENSORS, AirplastSensorEntity
 from custom_components.airplast.binary_sensor import BINARY_SENSORS, AirplastBinarySensorEntity
 from custom_components.airplast.select import AirplastFanSpeedSelect, AirplastHumiditySelect, AirplastLightSensorSelect
 from custom_components.airplast.select import AirplastOperatingModeSelect
+from custom_components.airplast.switch import AirplastBuzzerSwitch, AirplastScheduleModeSwitch
 from custom_components.airplast.const import DOMAIN
 
 from .conftest import MOCK_SERIAL, build_mock_ha_client
@@ -325,3 +326,111 @@ async def test_device_info_hw_version_falls_back_to_status_subtype() -> None:
 
     assert info["model"] == "Icon"
     assert info["hw_version"] == "Version160"
+
+
+# ---------------------------------------------------------------------------
+# Select: Turbo, Fan Speed availability, Gemini operating modes
+# ---------------------------------------------------------------------------
+
+
+async def test_fan_speed_select_includes_turbo_when_available() -> None:
+    coord = _coordinator_with_status(
+        _make_full_status(operatingMode=OperatingMode.MANUAL_HEAT_RECOVERY, isTurboAvailable=True)
+    )
+    client = build_mock_ha_client()
+    select = AirplastFanSpeedSelect(coord, client, MOCK_SERIAL)
+    select.coordinator.async_request_refresh = AsyncMock()
+
+    assert "Turbo" in select.options
+    await select.async_select_option("Turbo")
+
+    req = client.async_change_working_mode.call_args[0][0]
+    assert req.fanSpeed == FanSpeed.TURBO
+
+
+async def test_fan_speed_select_excludes_turbo_when_unavailable() -> None:
+    coord = _coordinator_with_status(
+        _make_full_status(operatingMode=OperatingMode.MANUAL_HEAT_RECOVERY, isTurboAvailable=False)
+    )
+    client = build_mock_ha_client()
+    select = AirplastFanSpeedSelect(coord, client, MOCK_SERIAL)
+
+    assert "Turbo" not in select.options
+
+
+async def test_fan_speed_select_availability_by_operating_mode() -> None:
+    coord_manual = _coordinator_with_status(
+        _make_full_status(operatingMode=OperatingMode.MANUAL_HEAT_RECOVERY)
+    )
+    coord_smart = _coordinator_with_status(
+        _make_full_status(operatingMode=OperatingMode.SMART)
+    )
+    client = build_mock_ha_client()
+
+    assert AirplastFanSpeedSelect(coord_manual, client, MOCK_SERIAL).available is True
+    assert AirplastFanSpeedSelect(coord_smart, client, MOCK_SERIAL).available is False
+
+
+async def test_operating_mode_select_restricts_gemini_modes() -> None:
+    coord_gemini = _coordinator_with_status(_make_full_status(deviceType=DeviceType.GEMINI))
+    coord_ghost = _coordinator_with_status(_make_full_status(deviceType=DeviceType.GHOST))
+    client = build_mock_ha_client()
+
+    gemini_opts = AirplastOperatingModeSelect(coord_gemini, client, MOCK_SERIAL).options
+    ghost_opts = AirplastOperatingModeSelect(coord_ghost, client, MOCK_SERIAL).options
+
+    assert "AwayHome" not in gemini_opts
+    assert "MasterSlaveFlow" not in gemini_opts
+    assert "SlaveMasterFlow" not in gemini_opts
+    assert len(gemini_opts) == 9
+    assert "AwayHome" in ghost_opts
+    assert len(ghost_opts) == 12
+
+
+# ---------------------------------------------------------------------------
+# Switch: Buzzer and Schedule Mode
+# ---------------------------------------------------------------------------
+
+
+async def test_buzzer_switch_available_and_toggle() -> None:
+    coord = _coordinator_with_status(_make_full_status(buzzerEnabled=True))
+    client = build_mock_ha_client()
+    switch = AirplastBuzzerSwitch(coord, client, MOCK_SERIAL)
+    switch.coordinator.async_request_refresh = AsyncMock()
+
+    assert switch.available is True
+    assert switch.is_on is True
+
+    await switch.async_turn_off()
+    client.async_set_device_buzzer.assert_awaited_once_with(MOCK_SERIAL, False)
+
+
+async def test_buzzer_switch_unavailable_when_none() -> None:
+    coord = _coordinator_with_status(_make_full_status(buzzerEnabled=None))
+    client = build_mock_ha_client()
+    switch = AirplastBuzzerSwitch(coord, client, MOCK_SERIAL)
+
+    assert switch.available is False
+
+
+async def test_schedule_mode_switch_available_and_toggle() -> None:
+    coord = _coordinator_with_status(_make_full_status(isScheduled=ScheduleState.OFF))
+    client = build_mock_ha_client()
+    switch = AirplastScheduleModeSwitch(coord, client, MOCK_SERIAL)
+    switch.coordinator.async_request_refresh = AsyncMock()
+
+    assert switch.available is True
+    assert switch.is_on is False
+
+    await switch.async_turn_on()
+    req = client.async_change_working_mode.call_args[0][0]
+    assert req.isScheduleMode is True
+
+
+async def test_schedule_mode_switch_unavailable_when_not_available() -> None:
+    coord = _coordinator_with_status(_make_full_status(isScheduled=ScheduleState.NOT_AVAILABLE))
+    client = build_mock_ha_client()
+    switch = AirplastScheduleModeSwitch(coord, client, MOCK_SERIAL)
+
+    assert switch.available is False
+    assert switch.is_on is None
