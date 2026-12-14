@@ -58,7 +58,6 @@ class AirplastResetFilterButton(AirplastEntity, ButtonEntity):
     The backend decides whether a reset is currently applicable.
     """
 
-    _attr_name = "Reset Filter"
     _attr_translation_key = "reset_filter"
     _attr_icon = "mdi:air-filter"
 

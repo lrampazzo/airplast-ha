@@ -195,7 +195,6 @@ class _AirplastSelectBase(AirplastEntity, SelectEntity):
 class AirplastHumiditySelect(_AirplastSelectBase):
     """Select entity for humidity level (Dry / Normal / Moist)."""
 
-    _attr_name = "Humidity Level"
     _attr_translation_key = "humidity_level"
     _attr_options = HUMIDITY_OPTIONS
     _attr_icon = "mdi:water-percent"
@@ -242,7 +241,6 @@ class AirplastLightSensorSelect(_AirplastSelectBase):
     Only created for devices that report a non-NotAvailable lightSensorLevel.
     """
 
-    _attr_name = "Twilight Sensor"
     _attr_translation_key = "twilight_sensor"
     _attr_options = LIGHT_OPTIONS
     _attr_icon = "mdi:brightness-6"
@@ -290,7 +288,6 @@ class AirplastLightSensorSelect(_AirplastSelectBase):
 class AirplastFanSpeedSelect(_AirplastSelectBase):
     """Select entity for explicit fan speed control."""
 
-    _attr_name = "Fan Speed"
     _attr_translation_key = "fan_speed"
     _attr_icon = "mdi:fan-speed-3"
 
@@ -340,7 +337,6 @@ class AirplastFanSpeedSelect(_AirplastSelectBase):
 class AirplastOperatingModeSelect(_AirplastSelectBase):
     """Select entity for explicit operating mode control."""
 
-    _attr_name = "Operating Mode"
     _attr_translation_key = "operating_mode"
     _attr_icon = "mdi:tune-variant"
 

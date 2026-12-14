@@ -30,21 +30,18 @@ BINARY_SENSORS: tuple[AirplastBinarySensorEntityDescription, ...] = (
     AirplastBinarySensorEntityDescription(
         key="humidity_alarm",
         translation_key="humidity_alarm",
-        name="Humidity Alarm",
         device_class=BinarySensorDeviceClass.MOISTURE,
         value_fn=lambda s: s.humidityAlarm,
     ),
     AirplastBinarySensorEntityDescription(
         key="twilight_sensor",
         translation_key="night_alarm",
-        name="Night Alarm",
         icon="mdi:weather-sunset-down",
         value_fn=lambda s: s.nightAlarm,
     ),
     AirplastBinarySensorEntityDescription(
         key="turbo_available",
         translation_key="turbo_available",
-        name="Turbo Available",
         icon="mdi:fan-plus",
         value_fn=lambda s: s.isTurboAvailable,
     ),

@@ -55,7 +55,6 @@ async def async_setup_entry(
 class AirplastBuzzerSwitch(AirplastEntity, SwitchEntity):
     """Switch entity to enable or disable the device acoustic buzzer."""
 
-    _attr_name = "Buzzer"
     _attr_translation_key = "buzzer"
     _attr_icon = "mdi:volume-high"
 
@@ -103,7 +102,6 @@ class AirplastBuzzerSwitch(AirplastEntity, SwitchEntity):
 class AirplastScheduleModeSwitch(AirplastEntity, SwitchEntity):
     """Switch entity to toggle weekly scheduled mode on or off."""
 
-    _attr_name = "Schedule Mode"
     _attr_translation_key = "schedule_mode"
     _attr_icon = "mdi:calendar-clock"
 
